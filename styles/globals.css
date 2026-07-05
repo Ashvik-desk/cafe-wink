@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@theme {
+  --color-emerald: #0b6b53;
+  --color-emerald-2: #0d7a5f;
+  --color-viridian: #1c8a6e;
+  --color-forest: #0a3b2e;
+  --color-forest-deep: #072b21;
+  --color-ink: #182421;
+  --color-ink-2: #47554e;
+  --color-muted: #6b776f;
+  --color-gold: #c2a15c;
+  --color-gold-2: #d8bd86;
+  --color-gold-deep: #a8863f;
+  --color-amber: #df9a3a;
+  --color-cream: #fbf7ef;
+  --color-cream-2: #f5eddf;
+  --color-beige: #ece1cd;
+  --color-sand: #e3d6bd;
+  --color-line: rgba(11, 107, 83, 0.14);
+  --color-veg: #3a9d5d;
+  --color-egg: #d99a2b;
+  --color-nonveg: #c2432f;
+
+  --animate-cw-spin: cwSpin 1s linear infinite;
+  --animate-cw-hero: cwHero 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-cw-load: cwLoad 1.25s cubic-bezier(0.5, 0, 0.2, 1) forwards;
+  --animate-cw-page-in: cwPageIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-cw-hero-img: cwHeroImg 8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-cw-float: cwFloat 4.5s ease-in-out infinite;
+  --animate-cw-pulse: cwPulse 2.4s infinite;
+  --animate-cw-scroll: cwScroll 1.9s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+  --animate-cw-fade-up: cwFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-cw-pop: cwPop 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-cw-draw: cwDraw 0.6s 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+
+  @keyframes cwSpin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes cwLoad {
+    0% {
+      width: 0;
+    }
+    60% {
+      width: 74%;
+    }
+    100% {
+      width: 100%;
+    }
+  }
+  @keyframes cwRipple {
+    to {
+      transform: scale(4);
+      opacity: 0;
+    }
+  }
+  @keyframes cwPageIn {
+    0% {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes cwHero {
+    0% {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes cwHeroImg {
+    0% {
+      transform: scale(1.14);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes cwFloat {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-9px);
+    }
+  }
+  @keyframes cwPulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(123, 208, 123, 0.55);
+    }
+    70% {
+      box-shadow: 0 0 0 11px rgba(123, 208, 123, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(123, 208, 123, 0);
+    }
+  }
+  @keyframes cwScroll {
+    0% {
+      transform: translateY(-7px);
+      opacity: 0;
+    }
+    45% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(12px);
+      opacity: 0;
+    }
+  }
+  @keyframes cwFadeUp {
+    0% {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes cwPop {
+    0% {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+    60% {
+      transform: scale(1.08);
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  @keyframes cwDraw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
+@theme inline {
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-script: var(--font-grand-hotel), cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: #0b6b53;
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 11px;
+}
+::-webkit-scrollbar-track {
+  background: #efe4d1;
+}
+::-webkit-scrollbar-thumb {
+  background: #0b6b53;
+  border-radius: 10px;
+  border: 3px solid #efe4d1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.cw-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: scale(0);
+  background: rgba(255, 255, 255, 0.45);
+  animation: cwRipple 0.6s ease-out;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
